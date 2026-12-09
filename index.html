@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Engineer Prep Checklist</title>
-<meta name="claude:search" content="A 26-week checklist for preparing for AI engineer jobs at product companies, funded AI startups and global capability centres. It runs in beginner, intermediate and advanced stages, each listing week-ordered concepts with an English YouTube video for each, common mistakes, resource and video links on every task, and a tickable list of LeetCode coding and SQL practice problems and exercises for every week. Tick tasks off and watch a progress ribbon fill. Styled like a Swiss railway timetable. Also called a study plan tracker or interview prep roadmap.">
+<meta name="claude:search" content="A 26-week checklist for preparing for AI engineer jobs at product companies, funded AI startups and global capability centres. It runs in beginner, intermediate and advanced stages, each listing week-ordered concepts with an English YouTube video for each, common mistakes, resource and video links on every task, a tickable list of LeetCode coding and SQL practice problems and exercises for every week, and a notes box for each week. Tick tasks off and watch a progress ribbon fill. Styled like a Swiss railway timetable. Also called a study plan tracker or interview prep roadmap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
@@ -100,6 +100,13 @@ details.prac summary small{font-weight:500;font-size:13px;color:var(--grey);font
 .pm{font-size:12px;color:var(--grey);white-space:nowrap;text-align:right}
 .pm b{font-weight:700;color:var(--ink)}
 .pm b.H{color:var(--redink)}
+.note{margin-top:16px}
+.note label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;font-weight:700;font-size:15px;margin-bottom:6px}
+.note label small{font-weight:500;font-size:13px;color:var(--grey)}
+.note textarea{display:block;width:100%;min-height:88px;padding:10px 12px;font:16px/1.5 Archivo,system-ui,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--soft) 55%,var(--bg));border:1px solid var(--line);border-radius:4px;resize:vertical}
+.note textarea::placeholder{color:var(--grey)}
+.note textarea:focus{outline:3px solid var(--red);outline-offset:1px;border-color:var(--ink);background:var(--bg)}
+.foot-actions{display:flex;flex-wrap:wrap;gap:4px 24px}
 .oops{list-style:none;margin:0;padding:0}
 .oops li{border-left:4px solid var(--red);padding:2px 0 2px 12px;margin:0 0 14px;font-size:15px}
 .oops b{display:block}
@@ -217,8 +224,8 @@ button.link{font:inherit;font-size:14px;background:none;border:0;color:var(--red
 <div id="list"></div>
 <p class="empty" id="empty" hidden>Every week here is finished. Switch to All weeks to look back.</p>
 <footer>
-<span>Ticks save to your Claude account when you’re signed in, and in this browser otherwise. Dates count from Wednesday 9 Dec 2026.</span>
-<button class="link" id="reset">Clear all ticks</button>
+<span>Ticks and notes save to your Claude account when you’re signed in, and in this browser otherwise. Dates count from Wednesday 9 Dec 2026.</span>
+<span class="foot-actions"><button class="link" id="copyn">Copy all notes</button><button class="link" id="reset">Clear all ticks</button></span>
 </footer>
 </div>
 </main>
@@ -504,7 +511,7 @@ $("list").innerHTML=S.map(st=>{
  for(let n=a;n<=b;n++){
   const w=W[n-1];
   h+='<article class="wk'+(n===cur?' now':'')+'" id="week-'+n+'" data-n="'+n+'"><div class="num">'+String(n).padStart(2,"0")+'<small>'+fmt(wkDate(n-1))+' – '+fmt(wkEnd(n-1))+(n===cur?'<br>This week':'')+'</small></div><div><div class="head"><h3>'+w[0]+'</h3><span class="c" id="c'+n+'"></span></div><ul class="t">'+
-  w[1].map((t,j)=>{const id=ids[n-1][j];return '<li class="'+(t[0]==="Checkpoint"?'ck':'')+'"><label><input type="checkbox" data-id="'+id+'"'+(done[id]?' checked':'')+'><span class="cat">'+t[0]+'</span><span class="tx">'+t[1]+(t[3]?TAG[t[3]]:'')+'</span></label>'+(TY[id]?'<div class="res v">'+TY[id].map(Y).join('')+'</div>':'')+(t[2].length?'<div class="res">'+t[2].map(A).join('')+'</div>':'')+'</li>'}).join('')+'</ul>'+prac(n)+'</div></article>';
+  w[1].map((t,j)=>{const id=ids[n-1][j];return '<li class="'+(t[0]==="Checkpoint"?'ck':'')+'"><label><input type="checkbox" data-id="'+id+'"'+(done[id]?' checked':'')+'><span class="cat">'+t[0]+'</span><span class="tx">'+t[1]+(t[3]?TAG[t[3]]:'')+'</span></label>'+(TY[id]?'<div class="res v">'+TY[id].map(Y).join('')+'</div>':'')+(t[2].length?'<div class="res">'+t[2].map(A).join('')+'</div>':'')+'</li>'}).join('')+'</ul>'+prac(n)+'<div class="note"><label for="note-'+n+'">Notes <small id="ns'+n+'"></small></label><textarea id="note-'+n+'" data-n="'+n+'" rows="3" placeholder="What did you learn this week? What was hard? Links to your solutions and repos."></textarea></div></div></article>';
  }
  return h+'</section>';
 }).join('');
@@ -588,6 +595,38 @@ $("reset").onclick=()=>{
  done={};if(!ready)early={};syncChecks();stats();filter();persist();
 };
 
+const NKEY="ai-prep-notes-v1";
+let notes={},nref=null,nTimer=null,nWriting=false,nAgain=false,earlyNotes={};
+try{notes=JSON.parse(localStorage.getItem(NKEY)||"{}")||{}}catch(e){notes={}}
+const grow=t=>{t.style.height="auto";t.style.height=Math.max(88,t.scrollHeight+2)+"px"};
+const noteStat=(n,t)=>{const el=$("ns"+n);if(el)el.textContent=t};
+function fillNotes(){document.querySelectorAll(".note textarea").forEach(t=>{const n=t.dataset.n;if(document.activeElement!==t)t.value=notes[n]||"";grow(t);noteStat(n,notes[n]?(nref?"Saved to your account":"Saved in this browser"):"")})}
+async function writeNotes(){
+ if(!nref)return;
+ if(nWriting){nAgain=true;return}
+ nWriting=true;
+ try{await nref.set({w:{...notes},updated:Date.now()});document.querySelectorAll(".note textarea").forEach(t=>{if(notes[t.dataset.n])noteStat(t.dataset.n,"Saved to your account")})}
+ catch(e){setSave("Couldn’t reach your account; notes kept in this browser")}
+ nWriting=false;
+ if(nAgain){nAgain=false;writeNotes()}
+}
+$("list").addEventListener("input",e=>{
+ const t=e.target;if(!t.matches(".note textarea"))return;
+ const n=t.dataset.n,v=t.value;
+ if(v.trim())notes[n]=v;else delete notes[n];
+ if(!ready)earlyNotes[n]=v;
+ grow(t);
+ try{localStorage.setItem(NKEY,JSON.stringify(notes))}catch(e){}
+ if(nref){noteStat(n,"Saving…");clearTimeout(nTimer);nTimer=setTimeout(writeNotes,900)}else noteStat(n,v.trim()?"Saved in this browser":"");
+});
+$("copyn").onclick=()=>{
+ const txt=W.map((w,i)=>notes[i+1]?"Week "+(i+1)+": "+w[0]+"\n"+notes[i+1].trim():"").filter(Boolean).join("\n\n");
+ const b=$("copyn"),back=()=>setTimeout(()=>{b.textContent="Copy all notes"},2500);
+ if(!txt){b.textContent="No notes yet";back();return}
+ try{navigator.clipboard.writeText(txt).then(()=>{b.textContent="Copied";back()},()=>{b.textContent="Copy blocked here";back()})}catch(e){b.textContent="Copy blocked here";back()}
+};
+fillNotes();
+
 stats();filter();
 
 (async()=>{
@@ -609,9 +648,21 @@ stats();filter();
    try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
    syncChecks();stats();filter();
   }
-  ref=r;ready=true;early={};
+  const nr=db.collection("data/users/"+id).doc("notes");
+  const nsnap=await Promise.race([nr.get(),new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),10000))]);
+  const hadEarlyNotes=Object.keys(earlyNotes).length>0;
+  if(nsnap.exists){
+   const d=nsnap.data();
+   const next={...((d&&d.w)||{})};
+   for(const k in earlyNotes){if(earlyNotes[k].trim())next[k]=earlyNotes[k];else delete next[k]}
+   notes=next;
+   try{localStorage.setItem(NKEY,JSON.stringify(notes))}catch(e){}
+  }
+  ref=r;nref=nr;ready=true;early={};earlyNotes={};
+  fillNotes();
   setSave("Saved to your Claude account");
   if(hadEarly)write();
+  if(hadEarlyNotes||(!nsnap.exists&&Object.keys(notes).length))writeNotes();
  }catch(e){setSave("Saved in this browser")}
 })();
 }
