@@ -86,6 +86,18 @@ a.yt::before{content:"";position:absolute;left:1px;top:7px;border-left:9px solid
 a.yt small{color:var(--grey);font-size:12px}
 a.yt:hover span{text-decoration:underline;text-decoration-color:var(--red)}
 .res.v{flex-direction:column;gap:0}
+.topics{margin-top:14px;border-top:2px solid var(--ink)}
+.topics h4{margin:0;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:15px;font-weight:700}
+.topics h4 small{font-weight:500;font-size:13px;color:var(--grey);font-variant-numeric:tabular-nums}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 8px;padding:7px 0;border-top:1px solid var(--line)}
+.tl label{display:contents;cursor:pointer}
+.tl input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--red);cursor:pointer}
+.tl input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tl .tn{font-size:15px;line-height:1.4}
+.tl .tn small{margin-left:8px;font-size:12px;color:var(--grey);white-space:nowrap}
+.tl input:checked+.tn{color:var(--grey);text-decoration:line-through;text-decoration-color:var(--red)}
+.tl .vids{grid-column:2}
 details.prac{margin-top:14px;border-top:2px solid var(--ink)}
 details.prac summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-weight:700;font-size:15px}
 details.prac summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -496,6 +508,11 @@ const DIFF={E:"Easy",M:"Medium",H:"Hard"};
 const pid=(n,p,i)=>"p"+n+":"+(p[2]?p[1]:"x"+i);
 const pIds=PR.map((list,i)=>list.map((p,j)=>pid(i+1,p,j)));
 const pTotal=pIds.flat().length;
+const TP=W.map(()=>[]);
+S.forEach(st=>st[4].forEach(ar=>ar[1].forEach(c=>TP[c[1]-1].push({name:c[0],area:ar[0],vids:c[2],id:"c:"+c[0].toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}))));
+const tTotal=TP.flat().length;
+const topics=n=>{const list=TP[n-1];if(!list.length)return '';
+ return '<div class="topics"><h4>Topics to learn <small id="tc'+n+'"></small></h4><ul class="tl">'+list.map(t=>'<li><label><input type="checkbox" data-id="'+t.id+'"'+(done[t.id]?' checked':'')+'><span class="tn">'+t.name+'<small>'+t.area+'</small></span></label><div class="vids">'+t.vids.map(Y).join('')+'</div></li>').join('')+'</ul></div>'};
 const prac=n=>{const list=PR[n-1];if(!list||!list.length)return '';
  return '<details class="prac"'+(n===focusWk?' open':'')+'><summary>Practice problems <small id="pc'+n+'"></small></summary><ul class="pl">'+list.map((p,j)=>{const id=pIds[n-1][j],url=p[2]?'https://leetcode.com/problems/'+p[1]+'/':p[1];
  return '<li><input type="checkbox" data-id="'+id+'" aria-label="Solved: '+esc(p[0])+'"'+(done[id]?' checked':'')+'><a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(p[0])+'</a><span class="pm">'+(p[2]?'<b class="'+p[2]+'">'+DIFF[p[2]]+'</b> · ':'')+p[3]+'</span></li>'}).join('')+'</ul></details>'};
@@ -511,7 +528,7 @@ $("list").innerHTML=S.map(st=>{
  for(let n=a;n<=b;n++){
   const w=W[n-1];
   h+='<article class="wk'+(n===cur?' now':'')+'" id="week-'+n+'" data-n="'+n+'"><div class="num">'+String(n).padStart(2,"0")+'<small>'+fmt(wkDate(n-1))+' – '+fmt(wkEnd(n-1))+(n===cur?'<br>This week':'')+'</small></div><div><div class="head"><h3>'+w[0]+'</h3><span class="c" id="c'+n+'"></span></div><ul class="t">'+
-  w[1].map((t,j)=>{const id=ids[n-1][j];return '<li class="'+(t[0]==="Checkpoint"?'ck':'')+'"><label><input type="checkbox" data-id="'+id+'"'+(done[id]?' checked':'')+'><span class="cat">'+t[0]+'</span><span class="tx">'+t[1]+(t[3]?TAG[t[3]]:'')+'</span></label>'+(TY[id]?'<div class="res v">'+TY[id].map(Y).join('')+'</div>':'')+(t[2].length?'<div class="res">'+t[2].map(A).join('')+'</div>':'')+'</li>'}).join('')+'</ul>'+prac(n)+'<div class="note"><label for="note-'+n+'">Notes <small id="ns'+n+'"></small></label><textarea id="note-'+n+'" data-n="'+n+'" rows="3" placeholder="What did you learn this week? What was hard? Links to your solutions and repos."></textarea></div></div></article>';
+  w[1].map((t,j)=>{const id=ids[n-1][j];return '<li class="'+(t[0]==="Checkpoint"?'ck':'')+'"><label><input type="checkbox" data-id="'+id+'"'+(done[id]?' checked':'')+'><span class="cat">'+t[0]+'</span><span class="tx">'+t[1]+(t[3]?TAG[t[3]]:'')+'</span></label>'+(TY[id]?'<div class="res v">'+TY[id].map(Y).join('')+'</div>':'')+(t[2].length?'<div class="res">'+t[2].map(A).join('')+'</div>':'')+'</li>'}).join('')+'</ul>'+topics(n)+prac(n)+'<div class="note"><label for="note-'+n+'">Notes <small id="ns'+n+'"></small></label><textarea id="note-'+n+'" data-n="'+n+'" rows="3" placeholder="What did you learn this week? What was hard? Links to your solutions and repos."></textarea></div></div></article>';
  }
  return h+'</section>';
 }).join('');
@@ -531,13 +548,15 @@ function stats(){
   cell.classList.toggle("full",d===list.length);
   cell.setAttribute("aria-label","Week "+n+": "+d+" of "+list.length+" done");
  });
+ let learned=0;
+ TP.forEach((list,i)=>{const d=list.filter(t=>done[t.id]).length;learned+=d;const el=$("tc"+(i+1));if(el)el.textContent=d+" of "+list.length+" learned"});
  let solved=0;
  pIds.forEach((list,i)=>{const d=list.filter(id=>done[id]).length;solved+=d;const el=$("pc"+(i+1));if(el)el.textContent=d+" of "+list.length+" solved"});
  const behind=exp-expDone,pct=Math.round(all/total*100);
  const stage=S.find(s=>focusWk>=s[1]&&focusWk<=s[2])[0];
  const wkLabel=cur<1?"Not started":cur>26?"Finished":"Week "+cur;
  const wkSub=cur<1?"Starts 9 Dec 2026":cur>26?"Plan ended 8 Jun 2027":stage+" stage · "+fmt(wkDate(cur-1))+" – "+fmt(wkEnd(cur-1));
- $("figs").innerHTML='<div class="fig"><b>'+pct+'%</b><span>'+all+' of '+total+' tasks done</span></div><div class="fig"><b>'+wkLabel+'</b><span>'+wkSub+'</span></div><div class="fig'+(behind>0?' warn':'')+'"><b>'+(behind>0?behind+' behind':'On track')+'</b><span>'+(behind>0?'Unticked tasks from past weeks':'Nothing left over from past weeks')+'</span></div><div class="fig"><b>'+solved+'</b><span>of '+pTotal+' practice problems solved</span></div>';
+ $("figs").innerHTML='<div class="fig"><b>'+pct+'%</b><span>'+all+' of '+total+' tasks done</span></div><div class="fig"><b>'+wkLabel+'</b><span>'+wkSub+'</span></div><div class="fig'+(behind>0?' warn':'')+'"><b>'+(behind>0?behind+' behind':'On track')+'</b><span>'+(behind>0?'Unticked tasks from past weeks':'Nothing left over from past weeks')+'</span></div><div class="fig"><b>'+learned+'</b><span>of '+tTotal+' topics learned</span></div><div class="fig"><b>'+solved+'</b><span>of '+pTotal+' practice problems solved</span></div>';
 }
 
 function filter(){
