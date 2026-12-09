@@ -2,7 +2,9 @@
 
 A 26-week, week-by-week plan (9 Dec 2026 to 8 Jun 2027) to go from basics to AI Engineer offers at **product companies / funded AI startups** and **GCCs**.
 
-Open `index.html` in a browser to use it. Ticks are saved in your browser (localStorage).
+**Live checklist:** https://chaitanyavaka.github.io/daily-learning-/
+
+You can also open `index.html` locally. Ticks are saved in your browser (localStorage).
 
 ## What's inside
 
