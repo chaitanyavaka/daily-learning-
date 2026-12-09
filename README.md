@@ -15,6 +15,7 @@ You can also open `index.html` locally. Ticks are saved in your browser (localSt
 - **Route map** for the two targets: startups (apply from week 18) and GCCs (apply from week 21, after NeetCode 150)
 - **Resource links** on every task
 - **English YouTube videos** for every concept (in week order) and every week, picked by views and channel quality
+- **Practice problems for every week** (271 in total): free LeetCode coding and SQL problems with difficulty, plus hands-on exercises (Kaggle, FPP, PyTorch, LLM courses). Tick them off as you solve them
 - Tasks tagged `Startup` or `GCC` are track-specific; untagged tasks serve both
 
 ## Weekly rhythm
