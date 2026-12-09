@@ -1,1 +1,20 @@
-# daily-learning-
+# Daily learning: AI Engineer prep checklist
+
+A 26-week, week-by-week plan (9 Dec 2026 to 8 Jun 2027) to go from basics to AI Engineer offers at **product companies / funded AI startups** and **GCCs**.
+
+Open `index.html` in a browser to use it. Ticks are saved in your browser (localStorage).
+
+## What's inside
+
+- **Three stages**, each with the concepts to master and common beginner mistakes:
+  - Beginner (weeks 1–9): Python, coding problems (DSA), SQL, statistics, core ML
+  - Intermediate (weeks 10–18): forecasting, experiments, deep learning, LLM engineering (RAG, agents, evals)
+  - Advanced (weeks 19–26): MLOps, ML system design, interviews and offers
+- **Route map** for the two targets: startups (apply from week 18) and GCCs (apply from week 21, after NeetCode 150)
+- **Resource links** on every task
+- Tasks tagged `Startup` or `GCC` are track-specific; untagged tasks serve both
+
+## Weekly rhythm
+
+- Weekdays: 1.5–2 hours (45 minutes of coding problems first, then the week's topic)
+- Weekends: 4–5 hours on the two portfolio projects
