@@ -14,6 +14,7 @@ You can also open `index.html` locally. Ticks are saved in your browser (localSt
   - Advanced (weeks 19–26): MLOps, ML system design, interviews and offers
 - **Route map** for the two targets: startups (apply from week 18) and GCCs (apply from week 21, after NeetCode 150)
 - **Resource links** on every task
+- **English YouTube videos** for every concept (in week order) and every week, picked by views and channel quality
 - Tasks tagged `Startup` or `GCC` are track-specific; untagged tasks serve both
 
 ## Weekly rhythm

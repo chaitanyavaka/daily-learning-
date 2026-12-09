@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Engineer Prep Checklist</title>
-<meta name="claude:search" content="A 26-week checklist for preparing for AI engineer jobs at product companies, funded AI startups and global capability centres. It runs in beginner, intermediate and advanced stages, each listing the concepts to master and common mistakes, with resource links on every task. Tick tasks off and watch a progress ribbon fill. Styled like a Swiss railway timetable. Also called a study plan tracker or interview prep roadmap.">
+<meta name="claude:search" content="A 26-week checklist for preparing for AI engineer jobs at product companies, funded AI startups and global capability centres. It runs in beginner, intermediate and advanced stages, each listing week-ordered concepts with an English YouTube video for each, common mistakes, and resource and video links on every task. Tick tasks off and watch a progress ribbon fill. Styled like a Swiss railway timetable. Also called a study plan tracker or interview prep roadmap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
@@ -75,10 +75,17 @@ button.f:focus-visible,button.link:focus-visible{outline:3px solid var(--red);ou
 .shead h2 span{display:block;font-size:15px;font-weight:500;font-stretch:100%;color:var(--grey);letter-spacing:0;margin-top:6px}
 .know{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 40px;padding:24px 0 8px}
 .know h3{font-size:17px;margin:0 0 10px;font-weight:800}
-.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:16px 24px}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18em,100%),1fr));gap:20px 28px}
 .areas h4{margin:0 0 4px;font-size:14px;font-weight:700}
-.areas ul{margin:0;padding-left:1.1em;font-size:15px}
-.areas li{margin:2px 0}
+.areas ul{margin:0;padding:0;list-style:none;font-size:15px}
+.areas li{display:grid;grid-template-columns:2.8em minmax(0,1fr);gap:2px 8px;padding:7px 0;border-top:1px solid var(--line)}
+.cw{font-size:12px;font-weight:700;color:var(--grey);font-variant-numeric:tabular-nums;padding-top:2px;white-space:nowrap}
+.vids{grid-column:2;display:flex;flex-direction:column;gap:2px}
+a.yt{position:relative;display:block;padding:3px 0 3px 17px;font-size:13px;line-height:1.35;color:var(--ink);text-decoration:none}
+a.yt::before{content:"";position:absolute;left:1px;top:7px;border-left:9px solid var(--red);border-top:5.5px solid transparent;border-bottom:5.5px solid transparent}
+a.yt small{color:var(--grey);font-size:12px}
+a.yt:hover span{text-decoration:underline;text-decoration-color:var(--red)}
+.res.v{flex-direction:column;gap:0}
 .oops{list-style:none;margin:0;padding:0}
 .oops li{border-left:4px solid var(--red);padding:2px 0 2px 12px;margin:0 0 14px;font-size:15px}
 .oops b{display:block}
@@ -134,7 +141,7 @@ button.link{font:inherit;font-size:14px;background:none;border:0;color:var(--red
 <div class="top">
 <div>
 <h1>AI Engineer prep, week by week</h1>
-<p class="sub">26 weeks from basics to offer, 9 Dec 2026 to 8 Jun 2027, aimed at product companies, funded AI startups and GCCs. Weekdays 1.5–2 hours (coding problems first), weekends 4–5 hours on projects.</p>
+<p class="sub">26 weeks from basics to offer, 9 Dec 2026 to 8 Jun 2027, aimed at product companies, funded AI startups and GCCs. Weekdays 1.5–2 hours (coding problems first), weekends 4–5 hours on projects. Links with a red arrow are English YouTube videos, picked by views and channel quality (view counts as of Dec 2026).</p>
 </div>
 <div class="figs" id="figs"></div>
 </div>
@@ -207,11 +214,12 @@ const ROLL=[["NeetCode 150 list","https://neetcode.io/practice"]];
 const MOCK=[["interviewing.io","https://interviewing.io/"],["Exponent peer mocks","https://www.tryexponent.com/practice"]];
 const S=[
 ["Beginner",1,9,"Foundations and core ML",[
- ["Python",["Mutable vs. immutable types","list, dict and set operations and their cost","Comprehensions","Functions, *args and **kwargs","Basic decorators","Classes and dataclasses","Type hints","Generators","Context managers","Exceptions","Virtual environments","pytest and logging"]],
- ["Coding problems (DSA)",["Big-O time and space","Arrays and hashing","Two pointers","Sliding window","Stacks","Binary search","Linked lists","Tree traversal (DFS, BFS)","Recursion and backtracking","Heaps"]],
- ["SQL",["Inner, left and self joins","GROUP BY and HAVING","Subqueries and CTEs","CASE and NULL handling","Window functions: ROW_NUMBER, RANK, LAG, LEAD, running totals"]],
- ["Statistics and maths",["Common distributions","Central limit theorem","Hypothesis tests and p-values","Confidence intervals","Bayes’ theorem","Vectors, matrices, dot products","Derivatives and gradients"]],
- ["Core ML",["Train, validation and test splits","Linear and logistic regression","Gradient descent","L1 and L2 regularisation","Decision trees, random forests, gradient boosting","Cross-validation","Bias vs. variance","Classification and regression metrics","Feature engineering","Data leakage"]]
+ ["Tools",[["Git and GitHub",1,["c-git"]]]],
+ ["Python",[["Mutable vs. immutable types",1,["py-mut"]],["Lists, tuples, dicts and sets",1,["py-ds"]],["Functions, *args and **kwargs",1,["py-func"]],["Decorators",1,["py-dec"]],["Classes and objects",1,["py-class"]],["Dataclasses",1,["py-dataclass"]],["Type hints",1,["py-types"]],["Comprehensions",2,["py-comp"]],["Generators",2,["py-gen"]],["Context managers",2,["py-ctx"]],["Exceptions",2,["py-exc"]],["Virtual environments",3,["py-venv"]],["Testing with pytest",3,["py-pytest"]],["Logging",3,["py-log"]],["NumPy",5,["py-numpy"]],["pandas",5,["py-pandas"]]]],
+ ["Coding problems (DSA)",[["Big-O time and space",1,["dsa-bigo"]],["Arrays and hashing",1,["dsa-hash"]],["Two pointers",2,["dsa-2p"]],["Sliding window",3,["dsa-sw"]],["Stacks",4,["dsa-stack"]],["Binary search",5,["dsa-bs"]],["Linked lists",6,["dsa-ll"]],["Tree traversal (DFS, BFS)",7,["dsa-tree"]],["Recursion and backtracking",8,["dsa-rec","dsa-bt"]],["Heaps and priority queues",9,["dsa-heap"]]]],
+ ["SQL",[["SELECT, WHERE, ORDER BY basics",1,["sql-basics"]],["Inner, left and self joins",1,["sql-joins"]],["GROUP BY and HAVING",2,["sql-group"]],["Subqueries and CTEs",2,["sql-sub"]],["CASE and NULL handling",2,["sql-case"]],["Window functions: ROW_NUMBER, RANK, LAG, LEAD",3,["sql-window"]]]],
+ ["Statistics and maths",[["Mean, median, variance",2,["st-desc"]],["Common distributions",2,["st-dist"]],["Probability rules",3,["st-prob"]],["Bayes’ theorem",3,["st-bayes"]],["Central limit theorem",4,["st-clt"]],["Hypothesis tests and p-values",4,["st-hyp2","st-hyp"]],["Confidence intervals",4,["st-ci"]],["Vectors",5,["m-vec"]],["Matrices",5,["m-mat"]],["Derivatives and gradients",5,["m-deriv"]]]],
+ ["Core ML",[["Train, validation and test splits",5,["ml-split"]],["Linear regression",5,["ml-linreg"]],["Gradient descent",5,["ml-gd"]],["Logistic regression",6,["ml-logreg"]],["Confusion matrix, precision, recall, F1",6,["ml-cm","ml-cmetrics"]],["ROC and AUC",6,["ml-roc"]],["Decision trees",7,["ml-tree"]],["Random forests",7,["ml-rf"]],["Cross-validation",7,["ml-cv"]],["Bias vs. variance",7,["ml-bv"]],["L1 and L2 regularisation",8,["ml-reg","ml-lasso"]],["Gradient boosting",8,["ml-boost"]],["XGBoost and LightGBM",8,["ml-xgb","ml-lgbm"]],["Hyperparameter tuning (Optuna)",8,["ml-optuna"]],["Feature engineering",8,["ml-fe"]],["Data leakage",8,["ml-leak"]],["Regression metrics: MAE, RMSE, MAPE",9,["ml-rmetrics"]]]]
 ],[
  ["Watching tutorials without typing code","Code along, then rebuild it from a blank file the next day."],
  ["Memorising LeetCode solutions","Learn the pattern, then re-solve the problem three days later without looking."],
@@ -222,11 +230,12 @@ const S=[
  ["Random splits on time-ordered data","Split by time so future rows never leak into training."]
 ]],
 ["Intermediate",10,18,"Forecasting, deep learning, LLM engineering",[
- ["Forecasting",["Trend, seasonality, decomposition","Stationarity and differencing","ETS and ARIMA","Global ML models with lag and calendar features","Backtesting with rolling origins","WAPE, MASE and bias","Prediction intervals","Hierarchical reconciliation","Intermittent demand (Croston)","Safety stock and reorder points"]],
- ["Experiments",["A/B test design","Power and sample size","Uplift and incrementality"]],
- ["Deep learning",["Tensors and autograd","The training loop","Embeddings","Attention and transformers"]],
- ["LLM engineering",["Tokens, context windows, cost","Prompting","Structured output","Tool and function calling","RAG: chunking, embeddings, vector search","Hybrid search and reranking","Agents and guardrails","Evals: golden sets, LLM-as-judge","Latency and cost tracking"]],
- ["Coding problems (DSA)",["Graphs: BFS, DFS, topological sort","1-D and 2-D dynamic programming"]]
+ ["Forecasting",[["Trend, seasonality, decomposition",10,["fc-decomp"]],["Stationarity and differencing",10,["fc-stat"]],["Exponential smoothing (ETS)",11,["fc-ets"]],["ARIMA",11,["fc-arima"]],["Forecasting in Python (statsforecast-style workflow)",11,["fc-sf"]],["Backtesting with rolling origins",11,["fc-backtest"]],["Accuracy metrics: MAPE, WAPE, MASE",11,["fc-metrics"]],["Global ML models with lag features",12,["fc-global"]],["Hierarchical reconciliation",12,["fc-hier"]],["Prediction intervals",12,["fc-interval"]],["Intermittent demand (Croston)",13,["fc-croston"]],["Safety stock and reorder points",13,["fc-safety"]]]],
+ ["Coding problems (DSA)",[["Graphs: BFS and DFS",10,["dsa-graph"]],["Topological sort",11,["dsa-topo"]],["1-D dynamic programming",12,["dsa-dp1"]],["2-D dynamic programming",13,["dsa-dp2"]]]],
+ ["Experiments",[["A/B test design",13,["ex-ab"]],["Power and sample size",13,["ex-power"]],["Uplift and incrementality",13,["ex-uplift"]]]],
+ ["Deep learning",[["Neural networks and backpropagation",13,["dl-autograd"]],["PyTorch tensors and autograd",13,["dl-pytorch"]],["The training loop",13,["dl-loop"]],["Embeddings",14,["dl-emb"]],["Attention and transformers",14,["dl-tf","dl-attn"]],["Building GPT from scratch",14,["dl-gpt"]]]],
+ ["LLM engineering",[["Tokens and tokenizers",14,["llm-tokens"]],["Prompting",14,["llm-prompt2","llm-prompt"]],["Structured output",14,["llm-struct"]],["Tool and function calling",15,["llm-tools"]],["Vector databases and embeddings",15,["llm-vdb"]],["RAG: chunking, retrieval, generation",15,["llm-rag"]],["Serving an API with FastAPI",15,["op-fastapi"]],["Hybrid search and reranking",16,["llm-hybrid"]],["Agents and guardrails",16,["llm-agents"]],["Evals: golden test sets",17,["llm-evals"]],["LLM-as-judge",17,["llm-judge"]],["Tracing latency and cost",17,["llm-cost"]]]],
+ ["Career",[["Resume",18,["c-resume"]],["LinkedIn profile",18,["c-linkedin"]],["Getting hired at startups",18,["c-startup"]]]]
 ],[
  ["Tuning models before building baselines","Run seasonal naive first. If a fancy model can’t beat it, something is wrong."],
  ["Reporting one train/test split for forecasts","Backtest over several cut-off dates and report the spread."],
@@ -237,9 +246,9 @@ const S=[
  ["Publishing client code from work","Rebuild on public data (M5) so the portfolio is yours to show."]
 ]],
 ["Advanced",19,26,"Production, system design, interviews",[
- ["MLOps",["Docker images","CI with tests and lint","Experiment tracking and model registry","Serving with FastAPI","Monitoring and data drift","Scheduled retraining","Deploying on Azure","Secrets and configuration"]],
- ["ML system design",["Clarify requirements and the business metric","Data and labels","Features","Baseline, then model choice","Offline and online evaluation","Serving and latency","Monitoring and feedback loops","Cost"]],
- ["Interviewing",["Timed coding: 2 problems in 60–90 minutes","Explaining trade-offs out loud","20-minute project deep-dive","STAR stories","Salary negotiation"]]
+ ["MLOps",[["Docker images",19,["op-docker"]],["CI with GitHub Actions",19,["op-ci"]],["Experiment tracking and model registry (MLflow)",19,["op-mlflow"]],["Deploying on Azure",20,["op-azure"]],["Secrets and configuration",20,["op-secrets"]],["Monitoring and data drift",20,["op-drift"]],["MLOps lifecycle and scheduled retraining",20,["op-retrain"]]]],
+ ["ML system design",[["The framework: requirements, metric, data, features, model, serving, monitoring",21,["sd-framework"]],["Design a demand forecasting system",21,["sd-forecast"]],["Design a RAG system",21,["sd-rag"]],["Design a recommendation system",22,["sd-recsys"]]]],
+ ["Interviewing and career",[["Take-home assignments",19,["c-takehome"]],["Timed coding: how to approach a problem",20,["iv-oa"]],["Azure AI Engineer certification",21,["c-az"]],["Mock coding interviews",22,["iv-mock"]],["ML theory questions",22,["iv-mltheory"]],["STAR stories",23,["iv-star"]],["Technical blog posts",24,["c-blog"]],["20-minute project deep-dive",24,["iv-deepdive"]],["Salary negotiation",25,["iv-nego"]],["Comparing offers",26,["c-offers"]]]]
 ],[
  ["Projects with no README or live link","Put the demo link, results table and architecture diagram at the top. Recruiters spend about 30 seconds."],
  ["A resume that lists tools","Lead with outcomes: what you built, for whom, and what improved."],
@@ -278,6 +287,166 @@ const W=[
 ["Write-up 2, negotiation prep",[["Career","Publish post 2: Project 2 and its eval results",[]],["Interview","Mock interview: system design",[["ML Interviews Book","https://huyenchip.com/ml-interviews-book/"]]],["Career","Practise your expected-CTC answer: ₹10–14 LPA",[["Tech Interview Handbook: negotiation","https://www.techinterviewhandbook.org/negotiation/"]]]]],
 ["Offers",[["Interview","Final rounds",[]],["Career","Compare offers: CTC, fixed vs. variable, title, what you’ll learn",[["Levels.fyi","https://www.levels.fyi/"],["AmbitionBox","https://www.ambitionbox.com/"]]],["Career","Negotiate with competing offers; plan your notice period",[["Tech Interview Handbook: negotiation","https://www.techinterviewhandbook.org/negotiation/"]]],["Checkpoint","Offer in hand",[]]]]
 ];
+const V={
+"c-git":["RGOj5yH7evk","Git and GitHub for Beginners: Crash Course","freeCodeCamp","5.2M"],
+"py-mut":["5qQQ3yzbKp8","Mutable vs. Immutable","Corey Schafer","113K"],
+"py-ds":["W8KRzm-HUcc","Lists, Tuples, and Sets","Corey Schafer","1.9M"],
+"py-func":["Vh__2V2tXUM","*args and **kwargs","Bro Code","179K"],
+"py-dec":["FsAPt_9Bf3U","Decorators","Corey Schafer","1.0M"],
+"py-class":["ZDa-Z5JzLYM","OOP 1: Classes and Instances","Corey Schafer","5.1M"],
+"py-dataclass":["vBH6GRJ1REM","Python dataclasses will save you hours","mCoding","997K"],
+"py-types":["QORvB-_mbZ0","Type Hints and Annotations","Tech With Tim","148K"],
+"dsa-bigo":["BgLTDT03QtU","Big-O Notation for Coding Interviews","NeetCode","842K"],
+"dsa-hash":["FsfRsGFHuv4","Hash Tables in 13 minutes","Bro Code","635K"],
+"sql-basics":["7S_tz1z_5bA","SQL Course for Beginners","Programming with Mosh","15.9M"],
+"sql-joins":["G3lJAxg1cy8","SQL Joins in 5 minutes","Bro Code","1.1M"],
+"py-comp":["3dt4OGnU5sM","Comprehensions","Corey Schafer","592K"],
+"py-gen":["bD05uGo_sVI","Generators","Corey Schafer","937K"],
+"py-ctx":["-aKFBoZpiqA","Context Managers","Corey Schafer","225K"],
+"py-exc":["NIWwJbo-9_8","Try/Except Error Handling","Corey Schafer","826K"],
+"dsa-2p":["QzZ7nmouLTI","Two Pointers in 7 minutes","AlgoMasterIO","393K"],
+"sql-group":["zgYqUP_PhQo","GROUP BY and ORDER BY","Alex The Analyst","397K"],
+"sql-sub":["K1WeoKxLZ5o","CTEs (Common Table Expressions)","Alex The Analyst","527K"],
+"sql-case":["Twusw__OzA8","CASE Statements","Alex The Analyst","343K"],
+"st-desc":["SzZ6GpcfoQY","Mean, Variance and Standard Deviation","StatQuest","653K"],
+"st-dist":["8idr1WZ1A7Q","Binomial distributions","3Blue1Brown","2.7M"],
+"py-venv":["APOPm01BVrk","Virtual Environments with venv (Windows)","Corey Schafer","610K"],
+"py-pytest":["EgpLj86ZHFQ","Pytest Tutorial","Tech With Tim","279K"],
+"py-log":["-ARI4Cz-awo","Logging Basics","Corey Schafer","578K"],
+"dsa-sw":["9kdHxplyl5I","Sliding Window and Two Pointers","take U forward","1.3M"],
+"sql-window":["Ww71knvhQ-s","SQL Window Functions","techTFQ","1.7M"],
+"st-prob":["uzkc-qNVoOk","Probability explained","Khan Academy","5.8M"],
+"st-bayes":["HZGCoVF3YvM","Bayes theorem","3Blue1Brown","6.1M"],
+"dsa-stack":["bxRVz8zklWM","Introduction to Stack","Jenny’s Lectures","1.6M"],
+"st-clt":["zeJD6dqJ5lo","But what is the Central Limit Theorem?","3Blue1Brown","4.7M"],
+"st-hyp2":["0oc49DyA3hU","Hypothesis Testing and the Null Hypothesis","StatQuest","912K"],
+"st-hyp":["vemZtEM63GY","p-values: what they are","StatQuest","1.6M"],
+"st-ci":["TqOeMYtOc1w","Confidence Intervals","StatQuest","476K"],
+"dsa-bs":["V_T5NuccwRA","What is Binary Search","Jenny’s Lectures","1.6M"],
+"py-numpy":["QUT1VHiLmmI","NumPy Tutorial for Beginners","freeCodeCamp","2.3M"],
+"py-pandas":["VXtjG_GzO7Q","Learn pandas in 1 hour","Bro Code","630K"],
+"m-vec":["fNk_zzaMoSs","Vectors: Essence of Linear Algebra 1","3Blue1Brown","13.4M"],
+"m-mat":["kYB8IZa5AuE","Linear transformations and matrices","3Blue1Brown","7.5M"],
+"m-deriv":["IHZwWFHWa-w","Gradient descent, how neural networks learn","3Blue1Brown","9.9M"],
+"ml-split":["fwY9Qv96DJY","Training and Testing Data","codebasics","649K"],
+"ml-linreg":["nk2CQITm_eo","Linear Regression","StatQuest","1.6M"],
+"ml-gd":["sDv4f4s2SB8","Gradient Descent, Step-by-Step","StatQuest","1.9M"],
+"dsa-ll":["dmb1i4oN5oE","Introduction to Linked List","Jenny’s Lectures","1.9M"],
+"ml-logreg":["yIYKR4sgzI8","Logistic Regression","StatQuest","2.9M"],
+"ml-cm":["Kdsp6soqA7o","The Confusion Matrix","StatQuest","1.0M"],
+"ml-cmetrics":["2osIZ-dSPGE","Precision, Recall, F1 score","codebasics","386K"],
+"ml-roc":["4jRBRDbJemM","ROC and AUC","StatQuest","2.0M"],
+"p-titanic":["8yZMXCaFshs","Get started with Kaggle’s Titanic competition","Kaggle","846K"],
+"dsa-tree":["jmy0LaGET1I","Binary Tree Traversals: BFS and DFS","take U forward","660K"],
+"ml-tree":["_L39rN6gz7Y","Decision and Classification Trees","StatQuest","1.4M"],
+"ml-rf":["J4Wdy0Wc_xQ","Random Forests","StatQuest","1.5M"],
+"ml-cv":["fSytzGwwBVw","Cross Validation","StatQuest","1.6M"],
+"ml-bv":["EuBBz3bI-aA","Bias and Variance","StatQuest","1.8M"],
+"dsa-rec":["IJDJ0kBx2LM","Recursion in Programming: Full Course","freeCodeCamp","1.2M"],
+"dsa-bt":["DKCbsiDBN6c","Introduction to Backtracking","Abdul Bari","1.9M"],
+"ml-reg":["Q81RR3yKn30","Ridge (L2) Regression","StatQuest","1.5M"],
+"ml-lasso":["NGf0voTMlcs","Lasso (L1) Regression","StatQuest","742K"],
+"ml-boost":["3CC4N4z3GJc","Gradient Boost Part 1","StatQuest","1.1M"],
+"ml-xgb":["OtD8wVaFm6E","XGBoost Part 1","StatQuest","949K"],
+"ml-lgbm":["n_ZMQj09S6w","What is LightGBM, and how it compares to XGBoost","DigitalSreeni","107K"],
+"ml-optuna":["t-INgABWULw","Hyperparameter Tuning with Optuna","Ryan & Matt Data Science","52K"],
+"ml-fe":["xhB-dmKmzRk","EDA and Feature Engineering, step by step","Krish Naik","254K"],
+"ml-leak":["n9jz7G68pVg","What is Data Leakage?","Krish Naik","51K"],
+"dsa-heap":["HqPJF2L5h9U","Heap, Heapify and Priority Queues","Abdul Bari","3.1M"],
+"ml-rmetrics":["SH4soR1O7fY","Regression evaluation metrics","Mahesh Huddar","164K"],
+"fc-decomp":["0ar9extHObg","What is Time Series Decomposition","Aric LaBarr","83K"],
+"fc-stat":["oY-j2Wof51c","Stationarity","ritvikmath","376K"],
+"dsa-graph":["pcKY4hjDrxk","Graph Traversals: BFS and DFS","Abdul Bari","5.3M"],
+"p-m5":["_foebrdyREI","Walmart M5 forecasting: winning solution","YanAITalk","5K"],
+"fc-ets":["k_HN0wOKDd0","Exponential Smoothing","Joshua Emmanuel","1.0M"],
+"fc-arima":["3UmyHed0iYE","ARIMA Model","ritvikmath","462K"],
+"fc-sf":["fxx_E0ojKrc","Time Series Forecasting in Python","freeCodeCamp","159K"],
+"fc-backtest":["1rZpbvSI26c","Cross-Validation for Time Series","Egor Howell","17K"],
+"fc-metrics":["Wo5YWXDRXv8","Forecast errors: MAD, MSE, MAPE","Joshua Emmanuel","1.2M"],
+"dsa-topo":["5lZ0iJMrUMk","Topological Sort (DFS)","take U forward","785K"],
+"fc-global":["vV12dGe_Fho","Time Series Forecasting with XGBoost","Rob Mulla","640K"],
+"fc-hier":["lotzOJuwxYs","Hierarchical Forecasting in Python (Nixtla)","AI Council","15K"],
+"fc-interval":["o0UESA3UZss","Confidence vs. Prediction Intervals","Gerard Verschuuren","138K"],
+"dsa-dp1":["oBt53YbR9Kk","Dynamic Programming: Full Course","freeCodeCamp","4.7M"],
+"fc-croston":["bHG8HW1pLcc","Croston’s Method Explained","10 Min For Supply Chain","2K"],
+"fc-safety":["p40SxvWFQ_A","Safety Stock Formulas","AbcSupplyChain","152K"],
+"ex-ab":["eiIhTbFP0ls","Simple explanation of A/B Testing","codebasics","224K"],
+"ex-power":["VX_M3tIyiYk","Power Analysis","StatQuest","419K"],
+"ex-uplift":["A6a1MbH4fFk","Uplift Modelling","Danske Bank Lithuania","12K"],
+"dl-autograd":["VMj-3S1tku0","Intro to neural networks and backprop (micrograd)","Andrej Karpathy","4.6M"],
+"dl-pytorch":["V_xro1bcAuA","PyTorch for Deep Learning: Full Course","freeCodeCamp","3.8M"],
+"dl-loop":["VVDHU_TWwUg","Training Pipeline: Model, Loss, Optimizer","Patrick Loeber","138K"],
+"dsa-dp2":["qMky6D6YtXU","2-D Dynamic Programming: Full Course","NeetCode","151K"],
+"dl-emb":["viZrOnJclY0","Word Embedding and Word2Vec","StatQuest","635K"],
+"dl-tf":["wjZofJX0v4M","Transformers, the tech behind LLMs","3Blue1Brown","11.9M"],
+"dl-attn":["eMlx5fFNoYc","Attention in transformers, step by step","3Blue1Brown","5.1M"],
+"dl-gpt":["kCc8FmEb1nY","Let’s build GPT from scratch","Andrej Karpathy","8.5M"],
+"llm-tokens":["zduSFxRajkE","Let’s build the GPT Tokenizer","Andrej Karpathy","1.3M"],
+"llm-prompt2":["ysPbXH0LpIE","Prompting 101","Anthropic","614K"],
+"llm-prompt":["_ZvnD73m40o","Prompt Engineering Tutorial","freeCodeCamp","2.9M"],
+"llm-struct":["fuMKrKlaku4","Structured Output: all you need to know","Dave Ebbelaar","66K"],
+"llm-tools":["aqdWSYWC_LI","Function Calling: full beginner tutorial","Dave Ebbelaar","118K"],
+"llm-vdb":["gl1r1XV0SLw","What is a Vector Database?","IBM Technology","1.1M"],
+"llm-rag":["sVcwVQRHIc8","Learn RAG From Scratch","freeCodeCamp","1.9M"],
+"op-fastapi":["7AMjmCTumuo","FastAPI Tutorial, Part 1","Corey Schafer","430K"],
+"llm-hybrid":["XvKiTfd6Xvo","Hybrid Search in RAG: BM25, embeddings, reranking","Dave Ebbelaar","52K"],
+"llm-agents":["uhJJgc-0iTQ","Building more effective AI agents","Anthropic","109K"],
+"llm-evals":["a3SMraZWNNs","How to systematically set up LLM evals","Dave Ebbelaar","145K"],
+"llm-judge":["trfUBIDeI1Y","LLM as a Judge","IBM Technology","69K"],
+"llm-cost":["epnPfe5am3I","Get started with Langfuse (LLM monitoring)","Dave Ebbelaar","93K"],
+"c-resume":["bwgjvzMSlMQ","The resume that got me into Google","NeetCode","217K"],
+"c-linkedin":["B4OhuzwLc9o","LinkedIn profile tips for job seekers","Jeff Su","2.2M"],
+"c-startup":["Q5WKX9lc9Rc","How I got into 3 Y Combinator companies","Kushal Vijay","14K"],
+"op-docker":["3c-iBn73dDE","Docker Tutorial for Beginners","TechWorld with Nana","6.6M"],
+"op-ci":["R8_veQiYBjI","GitHub Actions Tutorial","TechWorld with Nana","2.4M"],
+"op-mlflow":["6ngxBkx05Fs","MLflow Tutorial","codebasics","201K"],
+"c-takehome":["DU0LAeq0Uc8","How to ace the take-home project","AlgosWithMichael","13K"],
+"op-azure":["Jt8iqgaz1Po","Deploy a Python app on Azure App Service","CODE WITH PEER","23K"],
+"op-secrets":["IolxqkL7cD8","Hiding secret keys in environment variables","Corey Schafer","186K"],
+"op-drift":["uOG685WFO00","ML Drift: catching issues early","Fiddler AI","37K"],
+"op-retrain":["biqYkVf-a7Y","MLOps Explained","TechWorld with Nana","184K"],
+"iv-oa":["SVvr3ZjtjI8","How I got good at coding interviews","NeetCode","2.0M"],
+"sd-framework":["XN2ymraj27g","How I prepared for ML system design interviews","MLEpath","114K"],
+"sd-forecast":["wfFy44Z5WhY","Machine Learning for Demand Forecasting","Nicolas Vandeput","32K"],
+"sd-rag":["4KiiKQ9RVvA","How to build a scalable RAG system","ByteMonk","184K"],
+"c-az":["I7fdWafTcPY","AI-102 Study Cram","John Savill","264K"],
+"sd-recsys":["vyZMYlGBSBM","Design a recommendation system (mock interview)","Exponent","91K"],
+"iv-mock":["qz9tKlF431k","Google coding interview (mock)","Clément Mihailescu","4.5M"],
+"iv-mltheory":["BUTjcAjfMgY","ML foundations for AI engineers","Shaw Talebi","599K"],
+"iv-star":["uQEuo7woEEk","STAR interview questions and answers","CareerVidz","1.1M"],
+"c-blog":["YODPgBadj80","How to write technical blog posts","freeCodeCamp Talks","125K"],
+"iv-deepdive":["UArZK5LA1o0","How to explain your project in an interview","Automation Step by Step","539K"],
+"iv-nego":["kBIN2h16Rc4","Exactly how to negotiate your salary","Full Disclosure","2.8M"],
+"c-offers":["o5nX6eX0wok","How to choose between two job offers","Ben Talks Talent","13K"]
+};
+const TY={
+"w1-2":["c-git"],"w1-3":["py-class","py-dataclass","py-types"],"w1-4":["dsa-hash"],"w1-5":["sql-basics","sql-joins"],"w1-6":["dsa-bigo"],
+"w2-1":["py-comp","py-gen","py-ctx","py-exc"],"w2-2":["dsa-2p"],"w2-3":["sql-group","sql-sub"],"w2-4":["st-desc","st-dist"],
+"w3-1":["py-pytest","py-venv","py-log"],"w3-2":["dsa-sw"],"w3-3":["sql-window"],"w3-4":["st-prob","st-bayes"],
+"w4-1":["dsa-stack"],"w4-2":["sql-case"],"w4-3":["st-clt","st-hyp2","st-hyp","st-ci"],
+"w5-1":["dsa-bs"],"w5-2":["ml-split","ml-linreg","ml-gd"],"w5-3":["m-vec","m-mat","m-deriv"],"w5-4":["py-numpy","py-pandas"],
+"w6-1":["dsa-ll"],"w6-2":["ml-logreg","ml-cm","ml-cmetrics","ml-roc"],"w6-3":["p-titanic"],
+"w7-1":["dsa-tree"],"w7-2":["ml-tree","ml-rf"],"w7-3":["ml-cv","ml-bv"],
+"w8-1":["dsa-rec","dsa-bt"],"w8-2":["ml-boost","ml-xgb","ml-lgbm","ml-optuna"],"w8-3":["ml-fe","ml-leak"],
+"w9-1":["dsa-heap"],"w9-2":["ml-rmetrics"],"w9-3":["ml-lgbm"],
+"w10-1":["fc-decomp","fc-stat"],"w10-2":["dsa-graph"],"w10-3":["p-m5"],
+"w11-1":["fc-ets","fc-arima","fc-sf"],"w11-2":["fc-backtest","fc-metrics"],"w11-3":["dsa-topo"],
+"w12-1":["fc-global"],"w12-2":["fc-hier","fc-interval"],"w12-3":["dsa-dp1"],
+"w13-1":["ex-ab","ex-power","ex-uplift"],"w13-2":["dl-autograd","dl-pytorch","dl-loop"],"w13-3":["dsa-dp2"],"w13-4":["fc-safety","fc-croston"],
+"w14-1":["dl-emb","dl-tf","dl-attn","dl-gpt"],"w14-2":["llm-tokens","llm-prompt2","llm-prompt","llm-struct"],
+"w15-1":["llm-tools"],"w15-2":["llm-vdb","llm-rag"],"w15-3":["op-fastapi"],
+"w16-1":["llm-hybrid"],"w16-2":["llm-agents"],
+"w17-1":["llm-evals"],"w17-2":["llm-judge","llm-cost"],
+"w18-1":["c-resume"],"w18-2":["c-linkedin"],"w18-5":["c-startup"],
+"w19-1":["op-docker"],"w19-2":["op-ci"],"w19-3":["op-mlflow"],"w19-5":["c-takehome"],
+"w20-1":["op-azure","op-secrets"],"w20-2":["op-drift","op-retrain"],"w20-5":["iv-oa"],
+"w21-1":["sd-framework","sd-forecast"],"w21-2":["sd-rag"],"w21-3":["c-az"],
+"w22-1":["c-az"],"w22-2":["sd-recsys"],"w22-3":["iv-mock"],"w22-6":["iv-mltheory"],
+"w23-1":["iv-star"],"w23-2":["iv-mock"],"w23-3":["iv-oa"],
+"w24-1":["c-blog"],"w24-2":["iv-mltheory"],"w24-4":["iv-deepdive"],
+"w25-1":["c-blog"],"w25-2":["sd-framework"],"w25-3":["iv-nego"],
+"w26-2":["c-offers"],"w26-3":["iv-nego"]
+};
 const KEY="ai-prep-checklist-v1";
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const wkDate=i=>new Date(2026,11,9+7*i);
@@ -295,6 +464,7 @@ let mode="all",ref=null,ready=false,early={},writing=false,again=false,timer=nul
 const $=id=>document.getElementById(id);
 const setSave=t=>{$("save").textContent=t};
 const A=l=>'<a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>';
+const Y=k=>{const v=V[k];return v?'<a class="yt" href="https://www.youtube.com/watch?v='+v[0]+'" target="_blank" rel="noopener"><span>'+v[1]+'</span> <small>· '+v[2]+' · '+v[3]+' views</small></a>':''};
 const TAG={S:'<em class="tag">Startup</em>',G:'<em class="tag g">GCC</em>'};
 
 const track=(name,cls,from)=>'<div class="track '+cls+'"><b>'+name+'</b>'+W.map((w,i)=>'<span class="'+(i+1>=from?'a':'p')+'" title="Week '+(i+1)+'"></span>').join('')+'<em>Prepare weeks 1–'+(from-1)+', apply from week '+from+'</em></div>';
@@ -303,12 +473,12 @@ $("tracks").innerHTML=track("Startups","s",18)+track("GCCs","g",21);
 $("list").innerHTML=S.map(st=>{
  const [name,a,b,sub,areas,oops]=st;
  let h='<section class="stage" data-a="'+a+'" data-b="'+b+'"><div class="shead"><small>Weeks '+a+'–'+b+'</small><h2>'+name+'<span>'+sub+' · '+fmt(wkDate(a-1))+' to '+fmt(wkEnd(b-1))+'</span></h2></div>';
- h+='<div class="know"><div><h3>Concepts to master</h3><div class="areas">'+areas.map(ar=>'<div><h4>'+ar[0]+'</h4><ul>'+ar[1].map(c=>'<li>'+c+'</li>').join('')+'</ul></div>').join('')+'</div></div>';
+ h+='<div class="know"><div><h3>Concepts to master</h3><div class="areas">'+areas.map(ar=>'<div><h4>'+ar[0]+'</h4><ul>'+ar[1].map(c=>'<li><span class="cw">Wk '+c[1]+'</span><span>'+c[0]+'</span><div class="vids">'+c[2].map(Y).join('')+'</div></li>').join('')+'</ul></div>').join('')+'</div></div>';
  h+='<div><h3>Common beginner mistakes</h3><ul class="oops">'+oops.map(o=>'<li><b>'+o[0]+'</b><span>'+o[1]+'</span></li>').join('')+'</ul></div></div>';
  for(let n=a;n<=b;n++){
   const w=W[n-1];
   h+='<article class="wk'+(n===cur?' now':'')+'" id="week-'+n+'" data-n="'+n+'"><div class="num">'+String(n).padStart(2,"0")+'<small>'+fmt(wkDate(n-1))+' – '+fmt(wkEnd(n-1))+(n===cur?'<br>This week':'')+'</small></div><div><div class="head"><h3>'+w[0]+'</h3><span class="c" id="c'+n+'"></span></div><ul class="t">'+
-  w[1].map((t,j)=>{const id=ids[n-1][j];return '<li class="'+(t[0]==="Checkpoint"?'ck':'')+'"><label><input type="checkbox" data-id="'+id+'"'+(done[id]?' checked':'')+'><span class="cat">'+t[0]+'</span><span class="tx">'+t[1]+(t[3]?TAG[t[3]]:'')+'</span></label>'+(t[2].length?'<div class="res">'+t[2].map(A).join('')+'</div>':'')+'</li>'}).join('')+'</ul></div></article>';
+  w[1].map((t,j)=>{const id=ids[n-1][j];return '<li class="'+(t[0]==="Checkpoint"?'ck':'')+'"><label><input type="checkbox" data-id="'+id+'"'+(done[id]?' checked':'')+'><span class="cat">'+t[0]+'</span><span class="tx">'+t[1]+(t[3]?TAG[t[3]]:'')+'</span></label>'+(TY[id]?'<div class="res v">'+TY[id].map(Y).join('')+'</div>':'')+(t[2].length?'<div class="res">'+t[2].map(A).join('')+'</div>':'')+'</li>'}).join('')+'</ul></div></article>';
  }
  return h+'</section>';
 }).join('');
